@@ -6,7 +6,7 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-divi-builder
 Domain Path: /languages/
-Version: 0.0.1
+Version: 0.0.2
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,13 +19,14 @@ GNU General Public License for more details.
 */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 
-define( 'FDP_ECFDB_PLUGIN_VERSION','0.0.1' );
+define( 'FDP_ECFDB_PLUGIN_VERSION','0.0.2' );
 
 if( is_admin() ){
   define( 'FDP_ECFDB_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
-  add_action( 'plugins_loaded',function(){
+  add_action( 'after_setup_theme',function(){
+    $divi_active = defined( 'ET_BUILDER_THEME' ) || defined( 'ET_BUILDER_PLUGIN_DIR' );
     define( 'FDP_ECFDB_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
-    if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && defined( 'ET_BUILDER_PLUGIN_DIR' ) ){
+    if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && $divi_active ){
       if( version_compare( '1.8.9.0.1',EOS_DP_VERSION ) < 0 ){
         define( 'FDP_DIVI_BUILDER_PLUGIN_FILE','divi-builder/divi-builder.php' );
         define( 'FDP_ECFDB_PLUGIN_FILE', untrailingslashit( plugin_basename( __FILE__ ) ) );
@@ -36,11 +37,11 @@ if( is_admin() ){
         }
       }
     }
-    elseif( defined( 'EOS_DP_VERSION' ) && !defined( 'ET_BUILDER_PLUGIN_DIR' ) ){
-      require_once FDP_ECFDB_PLUGIN_DIR.'/admin/ecfdb-divi-builder-inactive.php';
+    elseif( defined( 'EOS_DP_VERSION' ) && !$divi_active ){
+      require_once FDP_ECFDB_PLUGIN_DIR.'/admin/ecfdb-divi-inactive.php';
     }
-    elseif( !defined( 'EOS_DP_VERSION' ) && !defined( 'ET_BUILDER_PLUGIN_DIR' ) ){
-      require_once FDP_ECFDB_PLUGIN_DIR.'/admin/ecfdb-fdp-divi-builder-inactive.php';
+    elseif( !defined( 'EOS_DP_VERSION' ) && !$divi_active ){
+      require_once FDP_ECFDB_PLUGIN_DIR.'/admin/ecfdb-fdp-divi-inactive.php';
     }
   } );
 }

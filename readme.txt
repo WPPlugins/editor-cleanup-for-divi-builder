@@ -1,9 +1,9 @@
 === Editor Cleanup For Divi Builder: FDP add-on to cleanup the Divi Builder frontend editor ===
 Contributors: giuse
-Tags: Divi Builder add-on, Divi Builder cleanup
+Tags:  cleanup, divi, frontend builder, debugging, conflicts
 Requires at least: 4.6
-Tested up to: 5.8.2
-Stable tag: 0.0.1
+Tested up to: 6.1
+Stable tag: 0.0.2
 Requires PHP: 5.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -24,7 +24,6 @@ Freesoul Deactivate Plugins and Divi Builder must be installed and active, in an
 
 If you need to clean up the backend editor of Divi Builder, you need only Freesoul Deactivate Plugins. You can do the cleanup by going to Freesoul Deactivate Plugins => Backend Singles => Pages => Edit Single Page.
 
-BE CAREFUL! THE CURRENT VERSION SUPPORTS ONLY THE PLUGIN DIVI BUILDER. IF YOU HAVE THE THEME DIVI WITHOUT THE PLUGIN DIVI BUILDER, IT WILL NOT WORK.
 
 == How to clean up the Divi Builder editor ==
 * Install and activate Freesoul Deactivate Plugins if not active yet
@@ -34,6 +33,15 @@ BE CAREFUL! THE CURRENT VERSION SUPPORTS ONLY THE PLUGIN DIVI BUILDER. IF YOU HA
 * Click on "Frontend Editor Cleanup" to disable plugins that the frontend editor does't need
 * Click on "Editor Actions Cleanup" to disable the plugins that are called during the Ajax actions of the editor (usually no plugin needed, disabling plugins here can solve conflicts with other plugins)
 
+
+== Similar add-ons for cleanup ==
+* <a href="https://wordpress.org/plugins/editor-cleanup-for-oxygen/">Editor Cleanup For Oxygen</a>
+* <a href="https://wordpress.org/plugins/editor-cleanup-for-elementor/">Editor Cleanup For Elementor</a>
+* <a href="https://wordpress.org/plugins/editor-cleanup-for-avada/">Editor Cleanup For Avada</a>
+* <a href="https://wordpress.org/plugins/editor-cleanup-for-wpbakery/">Editor Cleanup For WPBakery</a>
+* <a href="https://wordpress.org/plugins/editor-cleanup-for-flatsome/">Editor Cleanup For Flatsome</a>
+
+
 == Help ==
 For any question or if something doesn't work, don't hesitate to open a thread on the <a href="https://wordpress.org/support/plugin/editor-cleanup-for-divi-builder/">support forum</a>.
 
@@ -41,6 +49,9 @@ For any question or if something doesn't work, don't hesitate to open a thread o
 
 == Changelog ==
 
+
+= 0.0.2 =
+*Added: support to Divi Theme without Divi Builder
 
 = 0.0.1 =
 *Initial release

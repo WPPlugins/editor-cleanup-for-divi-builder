@@ -32,6 +32,7 @@ if( in_array( FDP_ECFDB_PLUGIN_FILE,$active_plugins ) ){
 eos_dp_ecfdb_navigation();
 ?>
 <section id="eos-dp-divi-builder-section">
+  <?php eos_dp_ecfdb_admin_notices(); ?>
   <h2><?php echo esc_html( $title ); ?></h2>
   <div style="margin-bottom:12px;margin-top:32px">
     <span class="eos-dp-active-wrp eos-dp-icon-wrp"><input style="width:20px;height:20px;margin:0" type="checkbox"></span>

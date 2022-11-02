@@ -2,7 +2,7 @@
 /*
   Plugin Name: Editor Cleanup For Divi Builder [ecfdb]
   Description: mu-plugin automatically installed by Editor CLeanup For Divi Builder
-  Version: 0.0.1
+  Version: 0.0.2
   Plugin URI: https://freesoul-deactivate-plugins.com/
   Author: Jose Mortellaro
   Author URI: https://josemortellaro.com/
@@ -10,7 +10,7 @@
 */
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
-define( 'FDP_ECFDB_MU_VERSION','0.0.1' );
+define( 'FDP_ECFDB_MU_VERSION','0.0.2' );
 
 if( isset( $_GET['et_fb'] ) && 1 === absint( $_GET['et_fb'] ) ){
   add_filter( 'fdp_frontend_plugins',function( $plugins ){
@@ -31,7 +31,7 @@ add_filter( 'fdp_ajax_plugins',function( $plugins ){
 
 add_filter( 'fdp_ajax_plugins',function( $plugins ){
   if( isset( $_REQUEST['action'] ) && in_array( sanitize_text_field( $_REQUEST['action'] ),array( 'eos_dp_save_divi_builder_outer_settings','eos_dp_save_divi_builder_loading_settings' ) ) ){
-    return array_merge( array( 'divi-builder/divi-builder.php' ),fdp_ecfdb_plugins( $plugins ) );
+    return in_array( 'divi-builder/divi-builder.php',$plugins ) ? array_merge( array( 'divi-builder/divi-builder.php' ),fdp_ecfdb_plugins( $plugins ) ) : fdp_ecfdb_plugins( $plugins );
   }
   return $plugins;
 } );

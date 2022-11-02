@@ -11,7 +11,7 @@ function eos_dp_ecfdb_divi_builder_not_active(){
   $called = true;
   ?>
   <div class="notice notice-error" style="display:block !important;padding:20px">
-    <?php esc_html_e( 'Editor Cleanup For Divi Builder needs that Divi Builder is installed and active!','editor-cleanup-for-divi-builder' ); ?>
+    <?php esc_html_e( 'Editor Cleanup For Divi Builder needs that Divi Builder or Divi is installed and active!','editor-cleanup-for-divi-builder' ); ?>
     <p>
     <?php
     if( file_exists( FDP_ECFDB_PLUGINS_DIR.'/divi-builder/divi-builder.php' ) ){

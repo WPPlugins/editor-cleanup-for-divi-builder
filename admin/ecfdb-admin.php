@@ -18,6 +18,18 @@ if( isset( $_GET['page'] ) && in_array( $_GET['page'],array( 'eos_dp_ecfdb_outer
   } );
 }
 
+//Add warnings
+function eos_dp_ecfdb_admin_notices(){
+    if( version_compare( FDP_ECFDB_MU_VERSION,FDP_ECFDB_PLUGIN_VERSION,'<' ) ){
+      ?>
+      <div class="notiice notice-error is-dismissible" style="border-<?php echo is_rtl() ? 'right' : 'left'; ?>:4px solid #d63638;padding:10px">
+        <p><?php esc_html_e( 'It looks the mu-plugin of Editor Cleanup For Divi Builder is not updated. Try deactivating Editor Cleanup For Divi Builder and then activate it again. Then refresh this page.','editor-cleanup-for-divi-builder' ); ?></p>
+        <p><?php echo wp_kses( __( 'If you still see this message open a thread on the support foruum.','editor-cleanup-for-divi-builder' ),array( 'a' => array( 'href' ) ) ); ?></p>
+      </div>
+      <?php
+    }
+}
+
 add_filter( 'fdp_pages',function( $pages ){
   //Add settings page to FDP pages
   $pages[] = 'eos_dp_ecfdb_outer';
