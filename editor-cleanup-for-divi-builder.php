@@ -6,7 +6,7 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-divi-builder
 Domain Path: /languages/
-Version: 0.0.2
+Version: 0.0.3
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,7 +19,7 @@ GNU General Public License for more details.
 */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 
-define( 'FDP_ECFDB_PLUGIN_VERSION','0.0.2' );
+define( 'FDP_ECFDB_PLUGIN_VERSION','0.0.3' );
 
 if( is_admin() ){
   define( 'FDP_ECFDB_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
