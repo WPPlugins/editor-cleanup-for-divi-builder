@@ -2,7 +2,7 @@
 Contributors: giuse
 Tags:  cleanup, divi, frontend builder, debugging, conflicts
 Requires at least: 4.6
-Tested up to: 7.2
+Tested up to: 6.4
 Stable tag: 0.0.4
 Requires PHP: 5.6
 License: GPLv2 or later
@@ -42,17 +42,9 @@ If you need to clean up the backend editor of Divi Builder, you need only Freeso
 * <a href="https://wordpress.org/plugins/editor-cleanup-for-flatsome/">Editor Cleanup For Flatsome</a>
 
 
-== Backend Speed Optimization ==
-
-Slow admin area? I remove unnecessary queries and optimize backend processes.
-Read <a href="https://josemortellaro.com/backend-speed-optimization/">Backend Speed Optimization</a> for more information.
-
-
-
 == Help ==
 For any question or if something doesn't work, don't hesitate to open a thread on the <a href="https://wordpress.org/support/plugin/editor-cleanup-for-divi-builder/">support forum</a>.
 
-Please, before posting enable the debugging in wp-config.php. Need a step-by-step guide? Read <a href="https://freesoul-deactivate-plugins.com/how-to-enable-debugging-in-wordpress-a-step-by-step-guide/">this detailed tutorial</a> on <a href="https://freesoul-deactivate-plugins.com/how-to-enable-debugging-in-wordpress-a-step-by-step-guide/">how to enable debugging in WordPress</a> to learn more.
 
 
 == Changelog ==

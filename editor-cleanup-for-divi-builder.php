@@ -6,7 +6,6 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-divi-builder
 Domain Path: /languages/
-Requires Plugins: freesoul-deactivate-plugins
 Version: 0.0.4
 */
 /*  This program is free software; you can redistribute it and/or modify
@@ -28,7 +27,7 @@ define( 'FDP_ECFDB_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 if( is_admin() ){
   if( wp_doing_ajax() && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_dp' ) ){
     require_once FDP_ECFDB_PLUGIN_DIR.'/admin/ecfdb-ajax.php';
-  }
+  }  
   add_action( 'after_setup_theme',function(){
     $divi_active = defined( 'ET_BUILDER_THEME' ) || defined( 'ET_BUILDER_PLUGIN_DIR' );
     define( 'FDP_ECFDB_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
