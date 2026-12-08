@@ -6,7 +6,8 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com/
 Text Domain: editor-cleanup-for-divi-builder
 Domain Path: /languages/
-Version: 0.0.3
+Requires Plugins: freesoul-deactivate-plugins
+Version: 0.0.4
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -19,22 +20,22 @@ GNU General Public License for more details.
 */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 
-define( 'FDP_ECFDB_PLUGIN_VERSION','0.0.3' );
+define( 'FDP_ECFDB_PLUGIN_VERSION','0.0.4' );
+define( 'FDP_ECFDB_PLUGIN_FILE', untrailingslashit( plugin_basename( __FILE__ ) ) );
+define( 'FDP_ECFDB_PLUGIN_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
+define( 'FDP_ECFDB_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
 
 if( is_admin() ){
-  define( 'FDP_ECFDB_PLUGIN_DIR', untrailingslashit( dirname( __FILE__ ) ) );
+  if( wp_doing_ajax() && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_dp' ) ){
+    require_once FDP_ECFDB_PLUGIN_DIR.'/admin/ecfdb-ajax.php';
+  }
   add_action( 'after_setup_theme',function(){
     $divi_active = defined( 'ET_BUILDER_THEME' ) || defined( 'ET_BUILDER_PLUGIN_DIR' );
     define( 'FDP_ECFDB_PLUGINS_DIR', untrailingslashit( dirname( __DIR__ ) ) );
     if( defined( 'EOS_DP_VERSION' ) && defined( 'EOS_DP_PLUGIN_DIR' ) && $divi_active ){
-      if( version_compare( '1.8.9.0.1',EOS_DP_VERSION ) < 0 ){
+      if( version_compare( '2.1.7',EOS_DP_VERSION ) < 0 ){
         define( 'FDP_DIVI_BUILDER_PLUGIN_FILE','divi-builder/divi-builder.php' );
-        define( 'FDP_ECFDB_PLUGIN_FILE', untrailingslashit( plugin_basename( __FILE__ ) ) );
-        define( 'FDP_ECFDB_PLUGIN_URL', untrailingslashit( plugins_url( '', __FILE__ ) ) );
         require_once FDP_ECFDB_PLUGIN_DIR.'/admin/ecfdb-admin.php';
-        if( defined( 'DOING_AJAX' ) && DOING_AJAX && isset( $_REQUEST['action'] ) && false !== strpos( $_REQUEST['action'],'eos_dp' ) ){
-          require_once FDP_ECFDB_PLUGIN_DIR.'/admin/ecfdb-ajax.php';
-        }
       }
     }
     elseif( defined( 'EOS_DP_VERSION' ) && !$divi_active ){
